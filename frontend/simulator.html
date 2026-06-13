@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+  <title>Simulador de Crédito — AtlânticoPay</title>
+  <meta name="description" content="Simule o seu empréstimo pessoal AtlânticoPay. Calcule a prestação mensal, taxa e total a pagar. Grátis e sem compromisso."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+  <style>
+    /* ── Estilos específicos do simulador ────────────────────── */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .sim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+    }
+
+    .sim-card__title {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--text-primary); margin-bottom: 6px;
+    }
+
+    .sim-card__sub {
+      font-size: .85rem; color: var(--text-secondary); margin-bottom: 28px;
+    }
+
+    /* Slider */
+    .sim-slider-group { margin-bottom: 28px; }
+
+    .sim-slider-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .sim-slider-label { font-size:.82rem; font-weight:600; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.06em; }
+
+    .sim-slider-value {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--text-primary); letter-spacing: -.03em;
+    }
+
+    .sim-slider-value span { font-size:.9rem; color:var(--text-secondary); margin-left:3px; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%; height: 5px;
+      background: var(--border);
+      border-radius: 3px; outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px; height: 22px;
+      background: linear-gradient(135deg, var(--coral), var(--gold));
+      border-radius: 50%;
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 2px 8px rgba(255,92,56,.4);
+      cursor: pointer;
+      transition: transform .15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 22px; height: 22px;
+      background: linear-gradient(135deg, var(--coral), var(--gold));
+      border-radius: 50%;
+      border: 3px solid var(--bg-card);
+      cursor: pointer;
+    }
+
+    .sim-slider-limits {
+      display: flex; justify-content: space-between;
+      font-size: .7rem; color: var(--text-muted); margin-top: 6px;
+    }
+
+    /* Tabs de finalidade */
+    .purpose-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .purpose-btn {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; padding: 12px 8px;
+      background: rgba(255,255,255,.04);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer; transition: all var(--transition-fast);
+      font-family: var(--font-body); font-size: .75rem;
+      font-weight: 600; color: var(--text-secondary);
+    }
+
+    .purpose-btn:hover { border-color: rgba(255,92,56,.3); color: var(--text-primary); }
+
+    .purpose-btn.active {
+      background: rgba(255,92,56,.1);
+      border-color: var(--coral); color: var(--coral);
+    }
+
+    .purpose-btn__icon { font-size: 1.3rem; }
+
+    /* Resultado */
+    .sim-result {
+      background: linear-gradient(135deg, #0D2040, #162840);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      position: sticky; top: 100px;
+    }
+
+    .sim-result__label {
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 8px;
+    }
+
+    .sim-result__monthly {
+      font-family: var(--font-display);
+      font-size: 3rem; font-weight: 800;
+      color: var(--text-primary); letter-spacing: -.04em;
+      line-height: 1; margin-bottom: 4px;
+    }
+
+    .sim-result__monthly-sub { font-size: .8rem; color: var(--text-muted); margin-bottom: 24px; }
+
+    .sim-result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: .875rem;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .sim-result-row:last-of-type { border-bottom: none; }
+    .sim-result-row__label {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: .82rem;
+    }
+    .sim-result-row__value {
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: right;
+      flex: 1 1 auto;
+      min-width: 0;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .sim-disclaimer {
+      font-size: .72rem; color: var(--text-muted);
+      line-height: 1.6; margin-top: 16px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+
+    /* Tabela de amortização */
+    .amort-table-wrap { overflow-x: auto; margin-top: 20px; }
+
+    .amort-table {
+      width: 100%; border-collapse: collapse; font-size: .82rem;
+    }
+
+    .amort-table th {
+      padding: 10px 14px; text-align: left;
+      font-size: .68rem; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: .08em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .amort-table td {
+      padding: 9px 14px; border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .amort-table tbody tr:hover td { background: rgba(255,255,255,.02); }
+    .amort-table .highlight { color: var(--text-primary); font-weight: 600; }
+    .amort-table .debit-col { color: var(--coral); }
+    .amort-table .interest-col { color: var(--gold); }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-question {
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; gap: 16px;
+    }
+
+    .faq-question h4 { font-size: .9rem; font-weight: 700; color: var(--text-primary); }
+
+    .faq-toggle {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem; color: var(--coral); flex-shrink: 0;
+      transition: transform .3s;
+    }
+
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height .4s ease;
+    }
+
+    .faq-answer p { padding-top: 12px; font-size: .86rem; color: var(--text-secondary); line-height: 1.7; }
+
+    .faq-item.open .faq-answer { max-height: 200px; }
+
+    /* Sécurité anti-débordement */
+    .sim-layout, .sim-card, .sim-result {
+      box-sizing: border-box;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    @media (max-width: 900px) {
+      .sim-layout { grid-template-columns: 1fr; gap: 20px; }
+      .sim-result { position: static; }
+      .purpose-grid { grid-template-columns: repeat(3,1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .sim-result__monthly { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+      .sim-result-row { flex-wrap: wrap; }
+      .sim-result-row__label { font-size: .78rem; }
+      .sim-result-row__value { font-size: .82rem; }
+    }
+
+    @media (max-width: 480px) {
+      .sim-card { padding: 18px 14px; }
+      .sim-result { padding: 18px 14px; }
+      .purpose-grid { grid-template-columns: repeat(2,1fr); }
+      .sim-result__monthly { font-size: 1.9rem; }
+      .amort-table th, .amort-table td { padding: 7px 6px; font-size: 0.72rem; }
+      .sim-slider-label { font-size: .76rem; }
+      .sim-slider-limits { font-size: .66rem; }
+    }
+
+    @media (max-width: 360px) {
+      .sim-card { padding: 14px 12px; }
+      .purpose-btn { padding: 10px 6px; font-size: .7rem; }
+      .purpose-btn__icon { font-size: 1.1rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/fixes.css" />
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="bg-orb bg-orb--gold"></div>
+    <div class="bg-orb bg-orb--coral"></div>
+  </div>
+
+  <nav class="nav" id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><img src="assets/logo.svg" alt="AtlânticoPay"/></div>
+        <span class="logo-text">Atlântico<span>Pay</span></span>
+      </a>
+      <ul class="nav-links hide-mobile">
+        <li><a href="features.html"  class="nav-link">Funcionalidades</a></li>
+        <li><a href="simulator.html" class="nav-link active">Simulador</a></li>
+        <li><a href="about.html"     class="nav-link">Sobre nós</a></li>
+        <li><a href="pricing.html"   class="nav-link">Preços</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html"    class="btn btn-ghost btn-sm hide-mobile">Entrar</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Abrir Conta</a>
+        <button class="nav-burger hide-desktop" id="navBurger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html" class="nav-mobile-link">🏠 Início</a>
+      <a href="features.html"  class="nav-mobile-link">Funcionalidades</a>
+      <a href="simulator.html" class="nav-mobile-link">Simulador de crédito</a>
+      <a href="about.html"     class="nav-mobile-link">Sobre nós</a>
+      <a href="pricing.html"   class="nav-mobile-link">Preços</a>
+      <div class="nav-mobile-divider"></div>
+      <a href="login.html"     class="nav-mobile-link">Entrar</a>
+      <a href="register.html"  class="btn btn-primary btn-full" style="margin-top:8px;">Abrir Conta Grátis</a>
+    </div>
+  </nav>
+
+  <main class="inner-page">
+    <div class="page-hero">
+      <div class="container">
+        <div class="page-hero__label">💡 Simulador de Crédito</div>
+        <h1 class="page-hero__title">Calcule a sua<br/><span class="text-gold">prestação mensal</span></h1>
+        <p class="page-hero__desc">Simule o seu empréstimo pessoal em segundos. Sem compromisso, sem burocracia. Veja exatamente quanto vai pagar antes de pedir.</p>
+      </div>
+    </div>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="sim-layout">
+
+          <!-- Formulário do simulador -->
+          <div>
+            <div class="sim-card">
+              <div class="sim-card__title">Configurar simulação</div>
+              <div class="sim-card__sub">Ajuste os valores para calcular a prestação ideal para si</div>
+
+              <!-- Montante -->
+              <div class="sim-slider-group">
+                <div class="sim-slider-header">
+                  <span class="sim-slider-label">Montante pretendido</span>
+                  <span class="sim-slider-value" id="amountDisplay">€ 10.000<span></span></span>
+                </div>
+                <input type="range" id="amountSlider" min="500" max="50000" step="500" value="10000"/>
+                <div class="sim-slider-limits"><span>€ 500</span><span>€ 50.000</span></div>
+              </div>
+
+              <!-- Prazo -->
+              <div class="sim-slider-group">
+                <div class="sim-slider-header">
+                  <span class="sim-slider-label">Prazo de reembolso</span>
+                  <span class="sim-slider-value" id="termDisplay">24<span> meses</span></span>
+                </div>
+                <input type="range" id="termSlider" min="6" max="84" step="6" value="24"/>
+                <div class="sim-slider-limits"><span>6 meses</span><span>84 meses</span></div>
+              </div>
+
+              <!-- Finalidade -->
+              <div style="margin-bottom:8px;">
+                <div class="sim-slider-label" style="margin-bottom:12px;">Finalidade do crédito</div>
+                <div class="purpose-grid" id="purposeGrid">
+                  <button class="purpose-btn active" data-purpose="Habitação"><span class="purpose-btn__icon">🏠</span>Habitação</button>
+                  <button class="purpose-btn" data-purpose="Automóvel"><span class="purpose-btn__icon">🚗</span>Automóvel</button>
+                  <button class="purpose-btn" data-purpose="Educação"><span class="purpose-btn__icon">🎓</span>Educação</button>
+                  <button class="purpose-btn" data-purpose="Saúde"><span class="purpose-btn__icon">🏥</span>Saúde</button>
+                  <button class="purpose-btn" data-purpose="Negócio"><span class="purpose-btn__icon">💼</span>Negócio</button>
+                  <button class="purpose-btn" data-purpose="Outro"><span class="purpose-btn__icon">✨</span>Outro</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabela de amortização -->
+            <div class="sim-card" style="margin-top:20px;">
+              <div class="sim-card__title">Plano de reembolso detalhado</div>
+              <div class="sim-card__sub" id="amortSubtitle">Primeiros 12 meses do plano</div>
+              <div class="amort-table-wrap">
+                <table class="amort-table">
+                  <thead>
+                    <tr>
+                      <th>Mês</th>
+                      <th>Prestação</th>
+                      <th>Capital</th>
+                      <th>Juros</th>
+                      <th>Saldo</th>
+                    </tr>
+                  </thead>
+                  <tbody id="amortBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="sim-card" style="margin-top:20px;">
+              <div class="sim-card__title" style="margin-bottom:4px;">Perguntas frequentes</div>
+              <div class="sim-card__sub">Tudo o que precisa de saber sobre crédito pessoal</div>
+
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h4>Como é calculada a TAE?</h4>
+                  <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-answer"><p>A Taxa Anual Efetiva (TAE) inclui a taxa de juro nominal e todos os custos associados ao crédito. No AtlânticoPay, a TAE é fixa de 7,5% para crédito pessoal, sem comissões escondidas ou taxas adicionais.</p></div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h4>Posso reembolsar antecipadamente?</h4>
+                  <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-answer"><p>Sim! O AtlânticoPay não cobra qualquer penalização por reembolso antecipado, total ou parcial. Pode liquidar o empréstimo quando quiser, poupando nos juros restantes.</p></div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h4>Quanto tempo demora a aprovação?</h4>
+                  <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-answer"><p>A decisão demora entre 5 a 30 minutos após submissão do pedido. Em caso de aprovação, o montante é creditado na sua conta AtlânticoPay no próprio dia.</p></div>
+              </div>
+              <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                  <h4>Que documentos são necessários?</h4>
+                  <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-answer"><p>Para clientes AtlânticoPay, o processo é simplificado. Basta indicar o montante, prazo, finalidade e rendimento mensal. A análise é feita automaticamente com base no histórico da conta.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de resultado -->
+          <div>
+            <div class="sim-result">
+              <div class="sim-result__label">Prestação mensal estimada</div>
+              <div class="sim-result__monthly" id="resultMonthly">€ 452,15</div>
+              <div class="sim-result__monthly-sub">valor indicativo sujeito a aprovação</div>
+
+              <div class="sim-result-row">
+                <span class="sim-result-row__label">Montante solicitado</span>
+                <span class="sim-result-row__value" id="resultAmount">€ 10.000,00</span>
+              </div>
+              <div class="sim-result-row">
+                <span class="sim-result-row__label">Prazo</span>
+                <span class="sim-result-row__value" id="resultTerm">24 meses</span>
+              </div>
+              <div class="sim-result-row">
+                <span class="sim-result-row__label">Taxa de juro (TAE)</span>
+                <span class="sim-result-row__value" style="color:var(--gold);">7,5%</span>
+              </div>
+              <div class="sim-result-row">
+                <span class="sim-result-row__label">Total de juros</span>
+                <span class="sim-result-row__value" style="color:var(--coral);" id="resultInterest">€ 885,64</span>
+              </div>
+              <div class="sim-result-row">
+                <span class="sim-result-row__label">Total a pagar</span>
+                <span class="sim-result-row__value" style="font-family:var(--font-display);font-size:1.1rem;color:var(--text-primary);" id="resultTotal">€ 10.885,64</span>
+              </div>
+              <div class="sim-result-row">
+                <span class="sim-result-row__label">Finalidade</span>
+                <span class="sim-result-row__value" id="resultPurpose">Habitação</span>
+              </div>
+
+              <div class="sim-disclaimer">
+                ⚠️ Valores meramente indicativos. A taxa efetiva depende da análise de crédito individual e poderá variar entre 5,9% e 12,5% TAE. Sujeito a aprovação.
+              </div>
+
+              <a href="loans.html" class="btn btn-primary btn-full" style="margin-top:20px;">
+                Pedir este empréstimo
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="register.html" class="btn btn-ghost btn-full" style="margin-top:8px;">
+                Criar conta para pedir
+              </a>
+            </div>
+
+            <!-- Vantagens -->
+            <div class="sim-card" style="margin-top:20px;">
+              <div style="font-size:.8rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;">Porquê o AtlânticoPay?</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;">
+                  <span style="color:var(--mint);font-weight:700;">✓</span>
+                  <span style="color:var(--text-secondary);">Decisão em menos de 30 min</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;">
+                  <span style="color:var(--mint);font-weight:700;">✓</span>
+                  <span style="color:var(--text-secondary);">Taxa fixa durante todo o prazo</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;">
+                  <span style="color:var(--mint);font-weight:700;">✓</span>
+                  <span style="color:var(--text-secondary);">Sem penalização de reembolso antecipado</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;">
+                  <span style="color:var(--mint);font-weight:700;">✓</span>
+                  <span style="color:var(--text-secondary);">Sem comissões ou taxas escondidas</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:.85rem;">
+                  <span style="color:var(--mint);font-weight:700;">✓</span>
+                  <span style="color:var(--text-secondary);">Dinheiro na conta no mesmo dia</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <a href="index.html" class="logo" style="margin-bottom:14px;">
+            <div class="logo-mark"><img src="assets/logo.svg" alt="AtlânticoPay"/></div>
+            <span class="logo-text">Atlântico<span>Pay</span></span>
+          </a>
+          <p class="footer-tagline">O banco digital português, construído para os portugueses. Seguro, rápido e sempre do seu lado.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="footer-social-btn" aria-label="Instagram">in</a>
+            <a href="#" class="footer-social-btn" aria-label="YouTube">▶</a>
+            <a href="#" class="footer-social-btn" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Serviços</h4>
+          <a href="features.html">Transferências</a>
+          <a href="features.html">Cartão Virtual</a>
+          <a href="simulator.html">Empréstimos</a>
+          <a href="features.html">Extratos PDF</a>
+          <a href="dashboard.html">Depósitos</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Informações</h4>
+          <a href="about.html">Sobre nós</a>
+          <a href="about.html">Blog &amp; Artigos</a>
+          <a href="about.html">Carreiras</a>
+          <a href="about.html">FAQ</a>
+          <a href="about.html">Contacto</a>
+        </div>
+        <div class="footer-col footer-contact-col">
+          <h4 class="footer-col-title">Contacto</h4>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><div><div>Lisboa, Portugal</div><small>Sede principal</small></div></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span>+351 210 000 000</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><span>suporte@atlanticopay.pt</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">🕐</span><div><div>Seg – Sáb : 8h – 20h</div><small>Hora de Lisboa (WET)</small></div></div>
+          <a href="dashboard.html" class="footer-tracking-btn">🚀 ACOMPANHAR PEDIDO</a>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <div class="footer-newsletter__text">
+          <div class="footer-newsletter__label">Newsletter</div>
+          <p>Receba as nossas novidades &amp; dicas financeiras</p>
+        </div>
+        <form class="footer-newsletter__form" onsubmit="return false;">
+          <input type="email" placeholder="O seu email..."/>
+          <button type="submit">SUBSCREVER</button>
+        </form>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 AtlânticoPay, Lda. Todos os direitos reservados.</p>
+        <div class="footer-legal">
+          <a href="legal.html">Privacidade</a>
+          <a href="legal.html#cgv">CGV</a>
+          <a href="legal.html#mentions">Menções Legais</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script>
+    /* ── Navigation ────────────────────────────────────── */
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+    document.getElementById('navBurger')?.addEventListener('click', () => nav.classList.toggle('mobile-open'));
+    document.querySelectorAll('.nav-mobile-link').forEach(l => l.addEventListener('click', () => nav.classList.remove('mobile-open')));
+
+    /* ── Simulateur ─────────────────────────────────────── */
+    const RATE = 0.075; // TAE 7,5%
+    let currentPurpose = 'Habitação';
+
+    const amountSlider = document.getElementById('amountSlider');
+    const termSlider   = document.getElementById('termSlider');
+
+    function fmtEur(n) {
+      return new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(n);
+    }
+
+    function calcMonthly(amount, months) {
+      const r = RATE / 12;
+      if (r === 0) return amount / months;
+      return amount * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    }
+
+    function updateSimulator() {
+      const amount  = parseInt(amountSlider.value);
+      const months  = parseInt(termSlider.value);
+      const monthly = calcMonthly(amount, months);
+      const total   = monthly * months;
+      const interest = total - amount;
+
+      /* Affichage valeurs sliders */
+      document.getElementById('amountDisplay').innerHTML = fmtEur(amount) + '<span></span>';
+      document.getElementById('termDisplay').innerHTML   = months + '<span> meses</span>';
+
+      /* Résultat */
+      document.getElementById('resultMonthly').textContent = fmtEur(monthly);
+      document.getElementById('resultAmount').textContent  = fmtEur(amount);
+      document.getElementById('resultTerm').textContent    = months + ' meses';
+      document.getElementById('resultInterest').textContent = fmtEur(interest);
+      document.getElementById('resultTotal').textContent    = fmtEur(total);
+      document.getElementById('resultPurpose').textContent  = currentPurpose;
+
+      /* Table d'amortissement */
+      buildAmortTable(amount, months, monthly);
+    }
+
+    function buildAmortTable(amount, months, monthly) {
+      const tbody = document.getElementById('amortBody');
+      const r = RATE / 12;
+      const rows = Math.min(months, 12); // Limiter à 12 lignes
+      let balance = amount;
+      let html = '';
+
+      for (let m = 1; m <= rows; m++) {
+        const interest = balance * r;
+        const capital  = monthly - interest;
+        balance        = Math.max(0, balance - capital);
+        html += `<tr>
+          <td class="highlight">${m}</td>
+          <td class="highlight">${fmtEur(monthly)}</td>
+          <td class="debit-col">${fmtEur(capital)}</td>
+          <td class="interest-col">${fmtEur(interest)}</td>
+          <td>${fmtEur(balance)}</td>
+        </tr>`;
+      }
+
+      if (months > 12) {
+        html += `<tr><td colspan="5" style="text-align:center;padding:12px;color:var(--text-muted);font-style:italic;">... e mais ${months - 12} prestações</td></tr>`;
+        document.getElementById('amortSubtitle').textContent = 'Primeiros 12 meses do plano';
+      } else {
+        document.getElementById('amortSubtitle').textContent = 'Plano completo de reembolso';
+      }
+
+      tbody.innerHTML = html;
+    }
+
+    /* Finalidade */
+    document.getElementById('purposeGrid').querySelectorAll('.purpose-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.purpose-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentPurpose = btn.dataset.purpose;
+        updateSimulator();
+      });
+    });
+
+    amountSlider.addEventListener('input', updateSimulator);
+    termSlider.addEventListener('input', updateSimulator);
+
+    /* FAQ */
+    function toggleFaq(question) {
+      const item = question.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    /* Initialiser */
+    updateSimulator();
+  </script>
+</body>
+</html>

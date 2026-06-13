@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5C38"/>
+      <stop offset="100%" stop-color="#FFC947"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.20)"/>
+      <stop offset="60%" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+  </defs>
+  <!-- Fond arrondi compact -->
+  <rect width="44" height="44" rx="11" fill="url(#g)"/>
+  <rect width="44" height="44" rx="11" fill="url(#shine)"/>
+  <!-- Lettre A géométrique épurée, centrée dans 44×44 -->
+  <!-- Sommet : (22, 8) | Base gauche : (9, 36) | Base droite : (35, 36) -->
+  <!-- Jambe gauche -->
+  <polygon points="22,8 9,36 14,36 22,17" fill="white"/>
+  <!-- Jambe droite -->
+  <polygon points="22,8 35,36 30,36 22,17" fill="white"/>
+  <!-- Traverse horizontale -->
+  <rect x="14" y="25.5" width="16" height="3" rx="1.5" fill="white"/>
+  <!-- Triangle intérieur (creux) -->
+  <polygon points="22,15 17,25.5 27,25.5" fill="url(#g)"/>
+  <!-- Vague minimaliste -->
+  <path d="M13 32 Q17.5 29.5 22 32 Q26.5 34.5 31 32"
+        stroke="rgba(255,255,255,0.5)"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        fill="none"/>
+</svg>

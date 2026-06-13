@@ -1,0 +1,301 @@
+/* ============================================================
+   AtlânticoPay — Correctifs ciblés v2
+   Fichier : css/fixes.css
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════════
+   FIX 1 — Logo : texte toujours visible, jamais caché
+   ══════════════════════════════════════════════════════════════ */
+.logo-text {
+  display: inline !important; /* toujours visible */
+  font-size: 1.15rem !important;
+  white-space: nowrap !important;
+  color: var(--text-primary) !important;
+}
+
+.logo-text span { color: var(--coral) !important; }
+
+.logo-mark {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Sur très petit mobile : logo légèrement réduit mais toujours lisible */
+@media (max-width: 380px) {
+  .logo-text { font-size: 1rem !important; }
+  .logo-mark  { width: 30px !important; height: 30px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FIX 2 — Navbar : bouton CTA ne déborde pas quelle que soit la langue
+   ══════════════════════════════════════════════════════════════ */
+.nav-container {
+  flex-wrap: nowrap !important;
+  overflow: hidden !important;
+  gap: 8px !important;
+}
+
+.logo { flex-shrink: 0 !important; }
+
+.nav-links { flex-shrink: 1 !important; min-width: 0 !important; }
+
+.nav-actions {
+  flex-shrink: 0 !important;
+  gap: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Bouton CTA : plafond de largeur + troncature */
+.nav-actions .btn-primary,
+.nav-actions a.btn-primary {
+  max-width: 148px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 0.83rem !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+@media (max-width: 420px) {
+  .nav-actions .btn-primary,
+  .nav-actions a.btn-primary {
+    max-width: 110px !important;
+    font-size: 0.76rem !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FIX 3 — Menu hamburger : z-index + SLIDE DE DROITE À GAUCHE
+   ══════════════════════════════════════════════════════════════ */
+.nav { z-index: 1002 !important; }
+
+/* Menu mobile : panneau latéral glissant (toujours flex, caché par transform) */
+@media (max-width: 1024px) {
+  .nav-mobile {
+    display: flex !important;        /* toujours rendu */
+    position: fixed !important;
+    top: 0 !important; right: 0 !important;
+    bottom: 0 !important; left: auto !important;
+    width: 285px !important;
+    max-width: 84vw !important;
+    background: #0B1929 !important;
+    border-left: 1px solid rgba(255,255,255,0.08) !important;
+    padding: 80px 22px 36px !important;
+    margin: 0 !important;
+    z-index: 1001 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-shadow: -16px 0 64px rgba(0,0,0,0.75) !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+    transform: translateX(110%) !important;  /* caché à droite */
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    pointer-events: none !important;
+  }
+
+  .nav.mobile-open .nav-mobile {
+    transform: translateX(0) !important;   /* visible : glisse depuis droite */
+    pointer-events: all !important;
+  }
+
+  /* Fond du nav principal quand menu ouvert */
+  .nav.mobile-open {
+    background: rgba(7,15,28,0.98) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+  }
+
+  /* Liens dans le panneau latéral */
+  .nav-mobile-link {
+    padding: 12px 14px !important;
+    border-radius: var(--radius-md) !important;
+  }
+
+  .nav-mobile-divider { margin: 10px 0 !important; }
+}
+
+/* Scroll : fond opaque */
+.nav.scrolled {
+  background: rgba(7,15,28,0.96) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FIX 4 — Simulateur : responsive complet, rien coupé à droite
+   ══════════════════════════════════════════════════════════════ */
+.sim-layout {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+.sim-card,
+.sim-result {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Lignes de résultat : flex robuste */
+.sim-result-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.sim-result-row__label {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  font-size: 0.8rem !important;
+  color: var(--text-secondary) !important;
+  min-width: 0 !important;
+}
+
+.sim-result-row__value {
+  flex: 1 1 auto !important;
+  text-align: right !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  min-width: 0 !important;
+  font-size: 0.85rem !important;
+}
+
+/* Montant mensuel : taille fluide */
+.sim-result__monthly {
+  font-size: clamp(1.8rem, 6vw, 3rem) !important;
+  word-break: break-word !important;
+  line-height: 1.1 !important;
+}
+
+/* 1 colonne sur mobile */
+@media (max-width: 900px) {
+  .sim-layout {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .sim-result { position: static !important; }
+}
+
+/* Compact sur petit mobile */
+@media (max-width: 500px) {
+  .sim-card  { padding: 18px 14px !important; }
+  .sim-result { padding: 18px 14px !important; }
+  .sim-result__monthly { font-size: 1.9rem !important; }
+  .purpose-grid { grid-template-columns: repeat(2,1fr) !important; }
+  .amort-table th, .amort-table td { padding: 7px 6px !important; font-size: .71rem !important; }
+  .amort-table-wrap { margin-left: -14px !important; margin-right: -14px !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Sécurité anti-overflow globale (ciblée, pas de * universel)
+   ══════════════════════════════════════════════════════════════ */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+}
+
+section, .page-section, .page-hero, .inner-page, .hero {
+  overflow-x: hidden !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.container, .section-container, .nav-container,
+.hero-container, .footer-container {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding-left: max(16px, env(safe-area-inset-left, 16px)) !important;
+  padding-right: max(16px, env(safe-area-inset-right, 16px)) !important;
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+/* ══════════════════════════════════════════════════════════════
+   FIX MENU MOBILE — panneau déplacé dans <body> par nav.js
+   Ces règles s'appliquent au #navMobile une fois dans <body>
+   ══════════════════════════════════════════════════════════════ */
+
+/* État de base : panneau hors écran à droite */
+#navMobile {
+  display: flex !important;
+  flex-direction: column !important;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  width: 290px !important;
+  max-width: 85vw !important;
+  background: #0B1929 !important;
+  border-left: 1px solid rgba(255,255,255,0.09) !important;
+  padding: 82px 20px 32px !important;
+  margin: 0 !important;
+  gap: 4px !important;
+  z-index: 2000 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-shadow: -20px 0 60px rgba(0,0,0,0.7) !important;
+  transform: translateX(110%) !important;
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Ouvert : glisse depuis droite */
+#navMobile.open {
+  transform: translateX(0) !important;
+  pointer-events: all !important;
+}
+
+/* Liens dans le panneau */
+#navMobile .nav-mobile-link,
+#navMobile a {
+  display: block !important;
+  padding: 12px 14px !important;
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  color: #8BA3BE !important;
+  border-radius: 10px !important;
+  transition: background 0.15s ease, color 0.15s ease !important;
+  text-decoration: none !important;
+}
+
+#navMobile .nav-mobile-link:hover,
+#navMobile a:hover {
+  background: rgba(255,255,255,0.07) !important;
+  color: #F0F7FF !important;
+}
+
+/* Bouton Abrir Conta dans le menu */
+#navMobile .btn-primary {
+  display: flex !important;
+  justify-content: center !important;
+  padding: 13px 20px !important;
+  margin-top: 8px !important;
+  background: linear-gradient(135deg,#FF5C38,#E04020) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+}
+
+/* Séparateur */
+#navMobile .nav-mobile-divider {
+  height: 1px !important;
+  background: rgba(255,255,255,0.08) !important;
+  margin: 10px 0 !important;
+}

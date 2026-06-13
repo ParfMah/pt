@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="AtlânticoPay — O banco digital português. Conta grátis, transferências instantâneas, empréstimos e muito mais." />
+  <title>AtlânticoPay — O Banco Digital Português</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/fixes.css" />
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="bg-orb bg-orb--coral"></div>
+    <div class="bg-orb bg-orb--gold"></div>
+    <div class="bg-orb bg-orb--mint"></div>
+  </div>
+
+  <!-- ══ NAVEGAÇÃO ══════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">
+          <img src="assets/logo.svg" alt="AtlânticoPay" />
+        </div>
+        <span class="logo-text">Atlântico<span>Pay</span></span>
+      </a>
+
+      <ul class="nav-links hide-mobile">
+        <li><a href="features.html"   class="nav-link">Funcionalidades</a></li>
+        <li><a href="simulator.html"  class="nav-link">Simulador</a></li>
+        <li><a href="about.html"      class="nav-link">Sobre nós</a></li>
+        <li><a href="pricing.html"    class="nav-link">Preços</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html"    class="btn btn-ghost btn-sm hide-mobile">Entrar</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Abrir Conta</a>
+        <button class="nav-burger hide-desktop" id="navBurger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html" class="nav-mobile-link">🏠 Início</a>
+      <a href="features.html"   class="nav-mobile-link">Funcionalidades</a>
+      <a href="simulator.html"  class="nav-mobile-link">Simulador de crédito</a>
+      <a href="about.html"      class="nav-mobile-link">Sobre nós</a>
+      <a href="pricing.html"    class="nav-mobile-link">Preços</a>
+      <div class="nav-mobile-divider"></div>
+      <a href="login.html"      class="nav-mobile-link">Entrar</a>
+      <a href="register.html"   class="btn btn-primary btn-full" style="margin-top:8px;">Abrir Conta Grátis</a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ═══════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge animate-fadeUp">
+          <span class="hero-badge__dot"></span>
+          <span>Novo banco digital português</span>
+        </div>
+
+        <h1 class="hero-title animate-fadeUp delay-1">
+          A sua vida<br/>
+          financeira,<br/>
+          <em class="hero-title-accent">reimaginada</em>
+        </h1>
+
+        <p class="hero-desc animate-fadeUp delay-2">
+          Conta bancária digital 100% portuguesa. Transferências instantâneas,
+          cartão virtual, empréstimos inteligentes e uma experiência que
+          finalmente faz sentido.
+        </p>
+
+        <div class="hero-ctas animate-fadeUp delay-3">
+          <a href="register.html" class="btn btn-primary btn-lg">
+            Criar conta grátis
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="simulator.html" class="btn btn-gold btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Simular crédito
+          </a>
+        </div>
+
+        <div class="hero-stats animate-fadeUp delay-4">
+          <div class="hero-stat">
+            <span class="hero-stat__value">+50K</span>
+            <span class="hero-stat__label">Clientes satisfeitos</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat__value">€0</span>
+            <span class="hero-stat__label">Mensalidade</span>
+          </div>
+          <div class="hero-stat-sep"></div>
+          <div class="hero-stat">
+            <span class="hero-stat__value">2 min</span>
+            <span class="hero-stat__label">Para abrir conta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-fadeUp delay-2">
+        <div class="bank-card" id="heroCard">
+          <div class="bank-card__shine"></div>
+          <div class="bank-card__top">
+            <div class="bank-card__logo">
+              <div class="bank-card__logo-img">
+                <img src="assets/logo.svg" alt="AtlânticoPay" />
+              </div>
+              <span style="font-family:var(--font-display);font-size:0.85rem;font-weight:600;color:rgba(255,255,255,0.9);">AtlânticoPay</span>
+            </div>
+            <div class="bank-card__type">VISA</div>
+          </div>
+          <div class="bank-card__chip"></div>
+          <div class="bank-card__number">
+            <span>••••</span><span>••••</span><span>••••</span><span>4782</span>
+          </div>
+          <div class="bank-card__bottom">
+            <div>
+              <div class="bank-card__label">TITULAR</div>
+              <div class="bank-card__value">MARIA SILVA</div>
+            </div>
+            <div>
+              <div class="bank-card__label">VALIDADE</div>
+              <div class="bank-card__value">12/29</div>
+            </div>
+            <div>
+              <div class="bank-card__label">SALDO</div>
+              <div class="bank-card__value">€ 3.284,50</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-notif float-notif--1">
+          <div class="float-notif__icon">✓</div>
+          <div>
+            <div class="float-notif__title">Transferência recebida</div>
+            <div class="float-notif__value">+€ 250,00</div>
+          </div>
+        </div>
+
+        <div class="float-notif float-notif--2">
+          <div class="float-notif__icon">🔒</div>
+          <div>
+            <div class="float-notif__title">Pagamento seguro</div>
+            <div class="float-notif__value">Amazon · €48,90</div>
+          </div>
+        </div>
+
+        <div class="hero-geo hero-geo--circle"></div>
+        <div class="hero-geo hero-geo--ring"></div>
+      </div>
+    </div>
+
+    <div class="hero-trust animate-fadeUp delay-5">
+      <span class="hero-trust__label">Regulado e protegido por:</span>
+      <div class="hero-trust__logos">
+        <div class="trust-badge">🏛 Banco de Portugal</div>
+        <div class="trust-badge">🔒 PCI DSS</div>
+        <div class="trust-badge">🇪🇺 Regulamento UE</div>
+        <div class="trust-badge">🛡 Depósitos garantidos até €100K</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BANNER SIMULADOR DE CRÉDITO ════════════════════════ -->
+  <div class="simulator-banner">
+    <div class="simulator-banner__inner">
+      <div class="simulator-banner__text">
+        <h3>💡 Simule o seu crédito em segundos</h3>
+        <p>Saiba exatamente qual a sua prestação mensal antes de pedir. Sem compromisso, sem burocracia.</p>
+      </div>
+      <a href="simulator.html" class="btn btn-gold btn-lg">
+        Simular agora — é grátis
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ══ DESTAQUES DE FUNCIONALIDADES ═══════════════════════ -->
+  <section class="section">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-label">Funcionalidades</div>
+        <h2 class="section-title">
+          Tudo o que precisa,<br/>
+          <span class="text-coral">num só lugar</span>
+        </h2>
+        <p class="section-desc">Desenvolvemos as ferramentas que os portugueses precisavam há anos. Simples, rápidas e sempre disponíveis.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card feature-card--large">
+          <div class="feature-card__icon" style="background:rgba(255,92,56,0.12);color:var(--coral);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+          <h3 class="feature-card__title">Transferências Instantâneas</h3>
+          <p class="feature-card__desc">Envie dinheiro para qualquer pessoa em Portugal ou na Europa em segundos. Sem taxas ocultas, sem esperas.</p>
+          <div class="transfer-demo">
+            <div class="transfer-demo__from">
+              <div class="transfer-demo__avatar" style="background:var(--coral);">M</div>
+              <div><div style="font-size:.72rem;color:var(--text-muted);">De</div><div style="font-size:.83rem;font-weight:600;">Maria Silva</div></div>
+            </div>
+            <div class="transfer-demo__arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <span style="font-size:.68rem;color:var(--text-muted);">Instantâneo</span>
+            </div>
+            <div class="transfer-demo__to">
+              <div class="transfer-demo__avatar" style="background:var(--mint);">J</div>
+              <div><div style="font-size:.72rem;color:var(--text-muted);">Para</div><div style="font-size:.83rem;font-weight:600;">João Costa</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:rgba(255,201,71,0.12);color:var(--gold);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+          <h3 class="feature-card__title">Cartão Virtual</h3>
+          <p class="feature-card__desc">Cartão Visa virtual para compras online, gerado instantaneamente no momento em que precisa.</p>
+          <div class="feature-badge-row">
+            <span class="badge badge-warning">Visa</span>
+            <span class="badge badge-info">Contactless</span>
+            <span class="badge badge-success">3D Secure</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:rgba(0,200,150,0.12);color:var(--mint);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="feature-card__title">Empréstimos Rápidos</h3>
+          <p class="feature-card__desc">Peça um empréstimo pessoal até €50.000 com decisão em minutos e dinheiro na conta no mesmo dia.</p>
+          <div class="feature-badge-row">
+            <span class="badge badge-success">Decisão imediata</span>
+            <span class="badge badge-coral">Taxa competitiva</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:rgba(74,158,255,0.12);color:var(--blue-soft);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="feature-card__title">Segurança Total</h3>
+          <p class="feature-card__desc">Autenticação em dois fatores (2FA), encriptação de ponta a ponta e monitorização em tempo real.</p>
+          <div class="feature-badge-row">
+            <span class="badge badge-info">2FA TOTP</span>
+            <span class="badge badge-info">SSL/TLS</span>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:rgba(255,92,56,0.12);color:var(--coral);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="feature-card__title">Transferências Automáticas</h3>
+          <p class="feature-card__desc">Programe transferências diárias, semanais ou mensais. A sua renda, seguros e poupanças em piloto automático.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-card__icon" style="background:rgba(255,201,71,0.12);color:var(--gold);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3 class="feature-card__title">Extratos em PDF</h3>
+          <p class="feature-card__desc">Descarregue os seus extratos bancários em PDF para declaração de IRS, candidaturas a crédito ou arquivo pessoal.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-24">
+        <a href="features.html" class="btn btn-outline btn-lg">Ver todas as funcionalidades →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ COMO FUNCIONA ══════════════════════════════════════ -->
+  <section class="section how-it-works">
+    <div class="section-container">
+      <div class="section-header">
+        <div class="section-label">Processo</div>
+        <h2 class="section-title">Abrir conta em<br/><span class="text-gold">3 passos simples</span></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">📝</div>
+          <h3 class="step-title">Registe-se</h3>
+          <p class="step-desc">Preencha o formulário com os seus dados em menos de 2 minutos. Apenas precisa do seu email e número de telefone.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">✉️</div>
+          <h3 class="step-title">Confirme o Email</h3>
+          <p class="step-desc">Receberá um email de confirmação. Clique no link e a sua conta fica ativa de imediato.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">🚀</div>
+          <h3 class="step-title">Comece a Usar</h3>
+          <p class="step-desc">Deposite fundos, faça transferências e explore todas as funcionalidades do seu novo banco digital.</p>
+        </div>
+      </div>
+      <div class="text-center mt-24">
+        <a href="register.html" class="btn btn-primary btn-xl">Começar agora — é grátis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA FINAL ══════════════════════════════════════════ -->
+  <section class="section cta-section">
+    <div class="section-container">
+      <div class="cta-inner">
+        <div class="cta-content">
+          <h2 class="cta-title">Pronto para mudar a forma como gere<br/><span class="text-coral">o seu dinheiro?</span></h2>
+          <p class="cta-desc">Junte-se a mais de 50.000 portugueses que já escolheram o AtlânticoPay. Abertura de conta em 2 minutos, sem papelada.</p>
+          <div class="hero-ctas">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              Abrir conta gratuita
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="login.html" class="btn btn-outline btn-lg">Já tenho conta</a>
+          </div>
+        </div>
+        <div class="cta-card">
+          <div class="cta-card__row">
+            <span style="font-size:.78rem;color:var(--text-muted);">Saldo disponível</span>
+            <span class="badge badge-success">Ativo</span>
+          </div>
+          <div class="cta-card__balance">€ 12.450,00</div>
+          <div class="cta-card__divider"></div>
+          <div class="cta-card__tx">
+            <div class="cta-tx">
+              <div class="cta-tx__icon" style="background:rgba(0,200,150,0.12);color:var(--mint);">↓</div>
+              <div class="cta-tx__info"><div class="cta-tx__name">Salário recebido</div><div class="cta-tx__date">Hoje, 08:00</div></div>
+              <div class="cta-tx__amount" style="color:var(--mint);">+€1.800,00</div>
+            </div>
+            <div class="cta-tx">
+              <div class="cta-tx__icon" style="background:rgba(255,92,56,0.12);color:var(--coral);">↑</div>
+              <div class="cta-tx__info"><div class="cta-tx__name">Renda mensal</div><div class="cta-tx__date">Ontem, 09:15</div></div>
+              <div class="cta-tx__amount" style="color:var(--coral);">-€650,00</div>
+            </div>
+            <div class="cta-tx">
+              <div class="cta-tx__icon" style="background:rgba(255,201,71,0.12);color:var(--gold);">↑</div>
+              <div class="cta-tx__info"><div class="cta-tx__name">Compras Continente</div><div class="cta-tx__date">Ter, 14:32</div></div>
+              <div class="cta-tx__amount" style="color:var(--coral);">-€87,40</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ RODAPÉ ══════════════════════════════════════════════ -->
+    <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-brand-col">
+          <a href="index.html" class="logo" style="margin-bottom:14px;">
+            <div class="logo-mark"><img src="assets/logo.svg" alt="AtlânticoPay"/></div>
+            <span class="logo-text">Atlântico<span>Pay</span></span>
+          </a>
+          <p class="footer-tagline">O banco digital português, construído para os portugueses. Seguro, rápido e sempre do seu lado.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="footer-social-btn" aria-label="Instagram">in</a>
+            <a href="#" class="footer-social-btn" aria-label="YouTube">▶</a>
+            <a href="#" class="footer-social-btn" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Serviços</h4>
+          <a href="features.html">Transferências</a>
+          <a href="features.html">Cartão Virtual</a>
+          <a href="simulator.html">Empréstimos</a>
+          <a href="features.html">Extratos PDF</a>
+          <a href="dashboard.html">Depósitos</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Informações</h4>
+          <a href="about.html">Sobre nós</a>
+          <a href="about.html">Blog &amp; Artigos</a>
+          <a href="about.html">Carreiras</a>
+          <a href="about.html">FAQ</a>
+          <a href="about.html">Contacto</a>
+        </div>
+        <div class="footer-col footer-contact-col">
+          <h4 class="footer-col-title">Contacto</h4>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><div><div>Lisboa, Portugal</div><small>Sede principal</small></div></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">📞</span><span>+351 210 000 000</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">✉️</span><span>suporte@atlanticopay.pt</span></div>
+          <div class="footer-contact-item"><span class="footer-contact-icon">🕐</span><div><div>Seg – Sáb : 8h – 20h</div><small>Hora de Lisboa (WET)</small></div></div>
+          <a href="dashboard.html" class="footer-tracking-btn">🚀 ACOMPANHAR PEDIDO</a>
+        </div>
+      </div>
+      <div class="footer-newsletter">
+        <div class="footer-newsletter__text">
+          <div class="footer-newsletter__label">Newsletter</div>
+          <p>Receba as nossas novidades &amp; dicas financeiras</p>
+        </div>
+        <form class="footer-newsletter__form" onsubmit="return false;">
+          <input type="email" placeholder="O seu email..."/>
+          <button type="submit">SUBSCREVER</button>
+        </form>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 AtlânticoPay, Lda. Todos os direitos reservados.</p>
+        <div class="footer-legal">
+          <a href="legal.html">Privacidade</a>
+          <a href="legal.html#cgv">CGV</a>
+          <a href="legal.html#mentions">Menções Legais</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>
